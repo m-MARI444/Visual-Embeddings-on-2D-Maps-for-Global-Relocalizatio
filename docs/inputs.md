@@ -34,6 +34,14 @@ python examples/build_index.py mapping index.npz \
 
 The detector is optional. Use the same detector, camera ordering and preprocessing for references and queries. The encoder resizes RGB to 224 × 140 pixels and outputs one normalized 384-dimensional descriptor per image. The signature checks the encoder weights and input size. It cannot detect swapped cameras, a different detector or changed calibration.
 
+To build a thumbnail index without model weights, run the following command.
+
+```bash
+python examples/build_index.py mapping thumbnails.npz --thumbnail
+```
+
+For the masked comparison, add the same `--detector` argument to both builds. In the query example below, import `ThumbnailEncoder` from `visual_map.imaging` and use `encoder = ThumbnailEncoder()`. If you skipped the detector, omit detector setup and call `vectors = encoder(images)` on the unmasked pair. Rebuild both the index and queries when changing encoders.
+
 For precomputed descriptors, create the index directly.
 
 ```python

@@ -96,3 +96,24 @@ def masked_rgb(image, boxes):
     rgb = image.copy()
     rgb[mask(boxes) > 0] = (124, 116, 104)
     return rgb
+
+
+class ThumbnailEncoder:
+    """Mean-centered 16 x 12 RGB baseline with the same interface as Encoder."""
+
+    signature = "rgb-16x12-area-centered-unit-v1"
+
+    def __call__(self, rgb):
+        frames = np.asarray(rgb)
+        if (frames.ndim != 4 or frames.shape[-1] != 3 or min(frames.shape) == 0
+                or frames.dtype != np.uint8):
+            raise ValueError("Expected a nonempty batch of uint8 RGB images")
+        values = np.stack([
+            cv2.resize(frame, (16, 12), interpolation=cv2.INTER_AREA).ravel()
+            for frame in frames
+        ]).astype(float)
+        values -= values.mean(axis=1, keepdims=True)
+        norms = np.linalg.norm(values, axis=1, keepdims=True)
+        if np.any(norms == 0):
+            raise ValueError("A constant thumbnail has no cosine direction")
+        return values / norms

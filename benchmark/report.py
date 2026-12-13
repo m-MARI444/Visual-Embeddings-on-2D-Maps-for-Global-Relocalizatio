@@ -60,6 +60,34 @@ def cuts():
     return totals
 
 
+def descriptors():
+    totals = Counter()
+    for row, n in read("descriptors"):
+        if any(v not in ("0", "1") for v in row.values()):
+            raise ValueError("Expected binary descriptor outcomes")
+        for method in ("dinov2", "rgb"):
+            if row[method + "_global"] > row[method + "_regional"]:
+                raise ValueError("Expected regional agreement before global agreement")
+        for field, value in row.items():
+            totals[field] += int(value) * n
+        pair = 2 * int(row["dinov2_global"]) + int(row["rgb_global"])
+        totals[("neither", "rgb_only", "dinov2_only", "both")[pair]] += n
+        totals["queries"] += n
+    return totals
+
+
+def openloris():
+    totals = {}
+    for row, n in read("openloris"):
+        if (row["top1"], row["top5"]) not in (("0", "0"), ("0", "1"), ("1", "1")):
+            raise ValueError("A first-choice hit must also be a top-five hit")
+        counts = totals.setdefault((row["sequence"], row["method"]), Counter())
+        counts["queries"] += n
+        for key in ("top1", "top5"):
+            counts[key] += int(row[key]) * n
+    return totals
+
+
 if __name__ == "__main__":
     for gap, c in compare().items():
         print(gap, "m exclusion,", c["queries"], "queries")
@@ -70,3 +98,8 @@ if __name__ == "__main__":
     print("Coverage", dict(coverage()))
     for name, c in cuts().items():
         print(name, dict(c))
+
+    print("Rear-first descriptors at 1.5 m", dict(descriptors()))
+    print("OpenLORIS retrieval only")
+    for (sequence, method), counts in openloris().items():
+        print(sequence, method, dict(counts))

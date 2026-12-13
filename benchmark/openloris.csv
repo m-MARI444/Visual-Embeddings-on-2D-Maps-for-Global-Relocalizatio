@@ -1,0 +1,12 @@
+sequence,method,top1,top5,count
+office1-4,dinov2,0,0,21
+office1-4,dinov2,0,1,26
+office1-4,dinov2,1,1,11
+office1-4,rgb,0,0,13
+office1-4,rgb,0,1,37
+office1-4,rgb,1,1,8
+office1-6,dinov2,0,1,8
+office1-6,dinov2,1,1,64
+office1-6,rgb,0,0,7
+office1-6,rgb,0,1,12
+office1-6,rgb,1,1,53
