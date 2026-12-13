@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visual-map-relocalization"
+version = "0.1.0"
+description = "Offline visual place retrieval and globally checked 2D laser localization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.21", "scipy>=1.8", "opencv-python-headless>=4.5", "Pillow>=9", "PyYAML>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+images = ["torch>=2.2", "torchvision>=0.17"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100

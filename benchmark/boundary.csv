@@ -1,0 +1,11 @@
+source,baseline,visual_gap,crop_reason,count
+route,INCOMPLETE,WITHHELD,budget,1
+route,INCOMPLETE,WITHHELD,competing,28
+route,INCOMPLETE,WITHHELD,low_support,44
+route,UNIQUE,UNIQUE,competing,1
+route,UNIQUE,WITHHELD,competing,25
+route,UNIQUE,WITHHELD,low_support,171
+route,WITHHELD,WITHHELD,competing,24
+route,WITHHELD,WITHHELD,low_support,11
+trial,INCOMPLETE,WITHHELD,low_support,1
+trial,UNIQUE,WITHHELD,low_support,17
